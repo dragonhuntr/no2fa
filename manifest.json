@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Microsoft 2FA Auto",
+  "version": "1.0",
+  "description": "Automatically fills TOTP codes for Microsoft authentication",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://login.microsoftonline.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://login.microsoftonline.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Microsoft 2FA Auto"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["totp.js"],
+      "matches": ["https://login.microsoftonline.com/*"]
+    }
+  ]
+} 
